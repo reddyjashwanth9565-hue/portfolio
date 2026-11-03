@@ -1,0 +1,349 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+    --dark: #0f172a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    --background: #f5f7ff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+    background: linear-gradient(135deg, #0f172a, #312e81, #4f46e5);
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 8px 30px rgba(79, 70, 229, 0.15);
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.page-header a {
+    text-decoration: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.page-header a:hover {
+    background: white;
+    color: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+/* =========================
+   FORM SECTION
+========================= */
+
+.project-form-section {
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04);
+}
+
+.project-form-section h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #0f172a;
+}
+
+#projectForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+#projectForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+#projectForm input,
+#projectForm textarea {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 14px;
+    color: #0f172a;
+    transition: all 0.3s ease;
+}
+
+#projectForm input::placeholder,
+#projectForm textarea::placeholder {
+    color: #94a3b8;
+}
+
+#projectForm input:focus,
+#projectForm textarea:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+#projectForm textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Make description full width */
+
+#projectForm label[for="description"],
+#projectForm #description {
+    grid-column: 1 / -1;
+}
+
+/* BUTTON */
+
+#projectForm button {
+    grid-column: 1 / -1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+    transition: all 0.3s ease;
+}
+
+#projectForm button:hover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35);
+}
+
+#projectForm button:active {
+    transform: scale(0.98);
+}
+
+/* MESSAGE */
+
+#message {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================
+   PROJECT LIST
+========================= */
+
+.projects-list-section {
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04);
+}
+
+.projects-list-section h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #0f172a;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+    border: 1px solid #e8eaf6;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #6366f1, #a855f7);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.10);
+    border-color: #c7d2fe;
+}
+
+.project-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #312e81;
+    margin-bottom: 14px;
+}
+
+.project-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.project-card a {
+    display: inline-block;
+    color: #4f46e5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 18px;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+.project-card a:hover {
+    color: #7c3aed;
+    text-decoration: underline;
+}
+
+/* DELETE BUTTON */
+
+.project-card button {
+    display: inline-block;
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s ease;
+}
+
+.project-card button:hover {
+    background: #e11d48;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 22px;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .project-form-section,
+    .projects-list-section {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    #projectForm {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #projectForm label,
+    #projectForm input,
+    #projectForm textarea,
+    #projectForm button {
+        grid-column: 1;
+    }
+
+    .project-card {
+        padding: 23px;
+    }
+
+    .project-card h3 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-form-section h2,
+    .projects-list-section h2 {
+        font-size: 21px;
+    }
+
+    #projectForm input,
+    #projectForm textarea {
+        padding: 13px;
+    }
+}

@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" conprojects.htmltent="width=device-width, initial-scale=1.0">
+
+    <title>Manage Projects | Admin</title>
+
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>Manage Projects</h1>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="project-form-section">
+            <h2>Add New Project</h2>
+
+            <form id="projectForm">
+
+                <label for="title">Project Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter project title"
+                    required
+                >
+
+                <label for="description">Project Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Enter project description"
+                    required
+                ></textarea>
+
+                <label for="technologies">Technologies</label>
+                <input
+                    type="text"
+                    id="technologies"
+                    placeholder="HTML, CSS, JavaScript"
+                >
+
+                <label for="githubLink">GitHub Link</label>
+                <input
+                    type="url"
+                    id="githubLink"
+                    placeholder="https://github.com/username/project"
+                >
+
+                <label for="liveLink">Live Project Link</label>
+                <input
+                    type="url"
+                    id="liveLink"
+                    placeholder="https://yourproject.com"
+                >
+
+                <label for="image">Project Image URL</label>
+                <input
+                    type="url"
+                    id="image"
+                    placeholder="Enter image URL"
+                >
+
+                <button type="submit">Add Project</button>
+
+                <p id="message"></p>
+
+            </form>
+        </section>
+
+        <section class="projects-list-section">
+            <h2>Your Projects</h2>
+
+            <div id="projectsList">
+                <p>Loading projects...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="projects.js"></script>
+
+</body>
+</html>
+```

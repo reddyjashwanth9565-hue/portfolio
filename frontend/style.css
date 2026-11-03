@@ -1,0 +1,508 @@
+
+/* ========================================
+   JASHWANTH REDDY - PROFESSIONAL PORTFOLIO
+======================================== */
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #080d1a;
+    --surface: #111a2e;
+    --surface-light: #17233b;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --text: #f8fafc;
+    --muted: #a5b4cc;
+    --border: rgba(148, 163, 184, 0.15);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 85px;
+}
+
+section h2 {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+section > p {
+    max-width: 760px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ========================================
+   NAVIGATION BAR
+======================================== */
+
+header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: rgba(8, 13, 26, 0.92);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+}
+
+header h2 {
+    font-size: 23px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* ========================================
+   HOME / HERO SECTION
+======================================== */
+
+#home {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background:
+        radial-gradient(ellipse at top left,
+        rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(ellipse at bottom right,
+        rgba(129, 140, 248, 0.12), transparent 45%);
+}
+
+#home h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+#home h2 {
+    font-size: clamp(20px, 3vw, 28px);
+    margin-bottom: 20px;
+}
+
+#home p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+#home a {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 7px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #08111f;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+#home a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+}
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+#about p {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ========================================
+   EDUCATION SECTION
+======================================== */
+
+.education-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.education-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.education-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+}
+
+/* ========================================
+   SKILLS SECTION
+======================================== */
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.skill-card {
+    min-width: 140px;
+    padding: 20px 28px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.08);
+}
+
+/* ========================================
+   PROJECTS SECTION
+======================================== */
+
+#publicProjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 30px auto 0;
+}
+
+#publicProjects > p {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+#publicProjects .project-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+#publicProjects .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.project-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.project-card a {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   CERTIFICATES SECTION
+======================================== */
+
+#publicCertificates {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+#publicCertificates > p {
+    background: var(--surface);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* ========================================
+   RESUME SECTION
+======================================== */
+
+#resume {
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        rgba(56, 189, 248, 0.06),
+        rgba(129, 140, 248, 0.08)
+    );
+}
+
+#resume a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 28px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #08111f;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+#resume a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+}
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+#contactForm {
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+#contactForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#contactForm button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #08111f;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#contactForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+}
+
+#status {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    background: #060a13;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        padding: 18px 5%;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    header h2 {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    #home {
+        min-height: 75vh;
+    }
+
+    #home h1 {
+        font-size: 36px;
+    }
+
+    #home p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    #contactForm {
+        padding: 22px;
+    }
+
+    .skill-card {
+        min-width: 115px;
+        padding: 15px;
+    }
+}
