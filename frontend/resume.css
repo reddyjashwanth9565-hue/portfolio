@@ -1,0 +1,50 @@
+
+body {
+    margin: 0;
+    padding: 40px;
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #1e293b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+input {
+    display: block;
+    margin: 25px auto;
+    color: white;
+}
+
+button, .resume-actions a {
+    padding: 12px 22px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 8px;
+}
+
+button:hover, .resume-actions a:hover {
+    background: #0369a1;
+}
+
+#message {
+    margin-top: 20px;
+}
+
+.resume-actions {
+    margin-top: 25px;
+}

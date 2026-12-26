@@ -1,31 +1,29 @@
 
 const express = require("express");
-const Project = require("../models/Project");
+const router = express.Router();
+const db = require("../db");
 const authMiddleware = require("../middleware/authMiddleware");
 
-const router = express.Router();
-
-// GET ALL PROJECTS
-router.get("/", authMiddleware, async (req, res) => {
+// GET - Display all projects
+// GET - Display all projects (Public)
+router.get("/", async (req, res) => {
     try {
-        const projects = await Project.find().sort({
-            createdAt: -1
-        });
+        const [projects] = await db.query(
+            "SELECT * FROM projects ORDER BY id DESC"
+        );
 
-        res.json({
-            success: true,
-            projects: projects
-        });
+        res.json(projects);
 
     } catch (error) {
+        console.error("Loading projects error:", error);
+
         res.status(500).json({
-            success: false,
-            message: "Failed to fetch projects."
+            message: "Failed to load projects"
         });
     }
 });
 
-// ADD PROJECT
+// POST - Add a new project
 router.post("/", authMiddleware, async (req, res) => {
     try {
         const {
@@ -39,91 +37,112 @@ router.post("/", authMiddleware, async (req, res) => {
 
         if (!title || !description) {
             return res.status(400).json({
-                success: false,
-                message: "Title and description are required."
+                message: "Title and description are required"
             });
         }
 
-        const project = await Project.create({
-            title,
-            description,
-            technologies: technologies || [],
-            githubLink: githubLink || "",
-            liveLink: liveLink || "",
-            image: image || ""
-        });
+        const tech = Array.isArray(technologies)
+            ? technologies.join(",")
+            : technologies || "";
+
+        const [result] = await db.query(
+            `INSERT INTO projects
+            (title, description, technologies, githubLink, liveLink, image)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+                title,
+                description,
+                tech,
+                githubLink || "",
+                liveLink || "",
+                image || ""
+            ]
+        );
 
         res.status(201).json({
-            success: true,
-            message: "Project added successfully!",
-            project: project
+            message: "Project added successfully",
+            projectId: result.insertId
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Failed to add project."
-        });
+        console.error("Adding project error:", error);
+        res.status(500).json({ message: "Failed to add project" });
     }
 });
 
-// UPDATE PROJECT
+// PUT - Update a project
 router.put("/:id", authMiddleware, async (req, res) => {
     try {
-        const project = await Project.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            {
-                new: true,
-                runValidators: true
-            }
+        const { id } = req.params;
+
+        const {
+            title,
+            description,
+            technologies,
+            githubLink,
+            liveLink,
+            image
+        } = req.body;
+
+        const tech = Array.isArray(technologies)
+            ? technologies.join(",")
+            : technologies || "";
+
+        const [result] = await db.query(
+            `UPDATE projects SET
+            title = ?,
+            description = ?,
+            technologies = ?,
+            githubLink = ?,
+            liveLink = ?,
+            image = ?
+            WHERE id = ?`,
+            [
+                title,
+                description,
+                tech,
+                githubLink || "",
+                liveLink || "",
+                image || "",
+                id
+            ]
         );
 
-        if (!project) {
+        if (result.affectedRows === 0) {
             return res.status(404).json({
-                success: false,
-                message: "Project not found."
+                message: "Project not found"
             });
         }
 
-        res.json({
-            success: true,
-            message: "Project updated successfully!",
-            project: project
-        });
+        res.json({ message: "Project updated successfully" });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Failed to update project."
-        });
+        console.error("Updating project error:", error);
+        res.status(500).json({ message: "Failed to update project" });
     }
 });
 
-// DELETE PROJECT
+// DELETE - Delete a project
 router.delete("/:id", authMiddleware, async (req, res) => {
     try {
-        const project = await Project.findByIdAndDelete(
-            req.params.id
+        const { id } = req.params;
+
+        const [result] = await db.query(
+            "DELETE FROM projects WHERE id = ?",
+            [id]
         );
 
-        if (!project) {
+        if (result.affectedRows === 0) {
             return res.status(404).json({
-                success: false,
-                message: "Project not found."
+                message: "Project not found"
             });
         }
 
-        res.json({
-            success: true,
-            message: "Project deleted successfully!"
-        });
+        res.json({ message: "Project deleted successfully" });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Failed to delete project."
-        });
+        console.error("Deleting project error:", error);
+        res.status(500).json({ message: "Failed to delete project" });
     }
 });
 

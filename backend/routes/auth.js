@@ -2,11 +2,11 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const Admin = require("../models/Admin");
+const db = require("../db");
 
 const router = express.Router();
 
-// Admin Login
+// ADMIN LOGIN
 router.post("/login", async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -18,15 +18,22 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        const admin = await Admin.findOne({ username });
+        // Find admin in MySQL
+        const [admins] = await db.execute(
+            "SELECT * FROM admins WHERE username = ?",
+            [username]
+        );
 
-        if (!admin) {
+        if (admins.length === 0) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid username or password."
             });
         }
 
+        const admin = admins[0];
+
+        // Compare password
         const isPasswordCorrect = await bcrypt.compare(
             password,
             admin.password
@@ -39,8 +46,9 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        // Generate JWT
         const token = jwt.sign(
-            { adminId: admin._id },
+            { adminId: admin.id },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
@@ -67,8 +75,9 @@ router.post("/login", async (req, res) => {
     }
 });
 
-// Admin Logout
+// ADMIN LOGOUT
 router.post("/logout", (req, res) => {
+
     res.clearCookie("adminToken", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
@@ -80,8 +89,10 @@ router.post("/logout", (req, res) => {
         message: "Logged out successfully."
     });
 });
+
 // CHECK ADMIN AUTHENTICATION
 router.get("/check", (req, res) => {
+
     const token = req.cookies.adminToken;
 
     if (!token) {
@@ -92,8 +103,6 @@ router.get("/check", (req, res) => {
     }
 
     try {
-        const jwt = require("jsonwebtoken");
-
         jwt.verify(token, process.env.JWT_SECRET);
 
         res.json({
@@ -108,4 +117,5 @@ router.get("/check", (req, res) => {
         });
     }
 });
+
 module.exports = router;

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Management</title>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Resume Management</h1>
+        <p>Upload and manage your portfolio resume.</p>
+
+        <form id="resumeForm">
+            <input type="file" id="resumeFile" accept=".pdf" required>
+            <button type="submit">Upload Resume</button>
+        </form>
+
+        <div id="message"></div>
+
+        <div class="resume-actions">
+            <a id="viewResume" href="#" target="_blank" style="display:none;">
+                View Resume
+            </a>
+
+            <button id="deleteResume" style="display:none;">
+                Delete Resume
+            </button>
+        </div>
+
+        <br>
+        <a href="dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <script src="resume.js"></script>
+</body>
+</html>

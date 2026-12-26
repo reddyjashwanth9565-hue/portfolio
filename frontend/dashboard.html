@@ -5,55 +5,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Dashboard</title>
+    <title>Portfolio Dashboard</title>
 
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dashboard.css">
 </head>
+
 <body>
 
-    <div class="dashboard-container">
+    <header class="navbar">
+        <a href="/" class="logo">Jashwanth<span>.</span></a>
 
-        <header class="dashboard-header">
-            <h1>Admin Dashboard</h1>
+        <nav>
+            <a href="/">View Portfolio</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/resume.html">Resume</a>
+        </nav>
+    </header>
 
-            <button id="logoutBtn">Logout</button>
-        </header>
+    <main class="dashboard-container">
 
-        <section class="dashboard-content">
+        <section class="welcome-section">
+            <p class="small-heading">PORTFOLIO MANAGEMENT</p>
 
-            <h2>Welcome to Your Portfolio Admin Panel</h2>
+            <h1>Welcome to Your <span>Dashboard</span></h1>
 
-            <p>Manage your portfolio content from here.</p>
+            <p>
+                Manage your portfolio content, projects, resume
+                and achievements from one place.
+            </p>
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>Manage Your Portfolio</h2>
 
             <div class="dashboard-cards">
 
-                <div class="dashboard-card">
+                <a href="/projects.html" class="dashboard-card">
+                    <div class="card-icon">💻</div>
                     <h3>Projects</h3>
-                    <p>Manage your portfolio projects.</p>
-                </div>
+                    <p>Add, edit and delete your portfolio projects.</p>
+                    <span>Manage Projects →</span>
+                </a>
 
-                <div class="dashboard-card">
+                <a href="/resume.html" class="dashboard-card">
+                    <div class="card-icon">📄</div>
                     <h3>Resume</h3>
-                    <p>Manage your resume.</p>
-                </div>
+                    <p>Upload and update your professional resume.</p>
+                    <span>Manage Resume →</span>
+                </a>
 
-                <div class="dashboard-card">
+                <a href="#" class="dashboard-card">
+                    <div class="card-icon">🏆</div>
                     <h3>Certificates</h3>
-                    <p>Manage your certificates.</p>
-                </div>
+                    <p>Display your certificates and achievements.</p>
+                    <span>Coming Soon →</span>
+                </a>
 
-                <div class="dashboard-card">
+                <a href="#" class="dashboard-card">
+                    <div class="card-icon">✉️</div>
                     <h3>Messages</h3>
-                    <p>View contact messages.</p>
-                </div>
+                    <p>View messages received through your contact form.</p>
+                    <span>Coming Soon →</span>
+                </a>
 
             </div>
 
         </section>
 
-    </div>
+        <section class="dashboard-footer">
+            <a href="/">← Back to Portfolio Website</a>
+        </section>
 
-    <script src="dashboard.js"></script>
+    </main>
 
 </body>
 </html>
